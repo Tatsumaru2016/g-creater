@@ -1,0 +1,42 @@
+{
+  "name": "dotcreater",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --mode development",
+    "dev:web-demo": "vite --mode web-demo --open",
+    "dev:trial": "vite --mode trial --open",
+    "dev:full": "vite --mode full",
+    "build": "vite build --mode web-demo",
+    "build:web-demo": "vite build --mode web-demo",
+    "build:trial": "vite build --mode trial",
+    "build:full": "vite build --mode full",
+    "preview": "vite preview",
+    "preview:web-demo": "vite preview --mode web-demo --open",
+    "preview:trial": "vite preview --mode trial --open",
+    "serve:web-demo": "npm run build:web-demo && vite preview --mode web-demo --open",
+    "serve:trial": "npm run build:trial && vite preview --mode trial --open",
+    "tauri:dev:trial": "tauri dev --config src-tauri/tauri.trial.conf.json",
+    "tauri:dev:full": "tauri dev --config src-tauri/tauri.full.conf.json",
+    "tauri:build:trial": "tauri build --config src-tauri/tauri.trial.conf.json",
+    "tauri:build:full": "tauri build --config src-tauri/tauri.full.conf.json"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.0",
+    "gifenc": "^1.0.3",
+    "jszip": "^3.10.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.11.2",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}
