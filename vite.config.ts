@@ -7,19 +7,23 @@ const DEV_PORTS: Record<string, number> = {
   "web-demo": 5173,
   trial: 5174,
   full: 5175,
+  pages: 5173,
 };
 
 const PREVIEW_PORTS: Record<string, number> = {
   "web-demo": 4173,
   trial: 4174,
   full: 4175,
+  pages: 4173,
 };
 
 const GH_PAGES_BASE = "/g-creater/";
 
 export default defineConfig(({ mode }) => {
   const isWebDemo = mode === "web-demo";
-  const isGhPages = process.env.GITHUB_PAGES === "true";
+  const isPages = mode === "pages";
+  const isGhPages = process.env.GITHUB_PAGES === "true" || isPages;
+  const enablePwa = isWebDemo || isGhPages;
   const base = isGhPages ? GH_PAGES_BASE : "/";
   const devPort = DEV_PORTS[mode] ?? 5173;
   const previewPort = PREVIEW_PORTS[mode] ?? 4173;
@@ -28,16 +32,18 @@ export default defineConfig(({ mode }) => {
     base,
     plugins: [
       react(),
-      ...(isWebDemo
+      ...(enablePwa
         ? [
             VitePWA({
               registerType: "autoUpdate",
               includeAssets: ["g-creater-icon.png", "logo_moji.png"],
               manifest: {
-                name: "G.creater — Pixel Art Editor (Demo)",
-                short_name: "G.creater Demo",
+                name: isGhPages && !isWebDemo
+                  ? "G.creater — Pixel Art Editor"
+                  : "G.creater — Pixel Art Editor (Demo)",
+                short_name: isGhPages && !isWebDemo ? "G.creater" : "G.creater Demo",
                 description:
-                  "Browser demo for G.creater pixel art editor.",
+                  "Browser pixel art editor with layers, animation, and export.",
                 theme_color: "#0e1014",
                 background_color: "#0e1014",
                 display: "standalone",

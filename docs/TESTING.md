@@ -1,6 +1,8 @@
 # テスト手順（今月・配布前）
 
-**公開 Webデモ:** https://tatsumaru2016.github.io/g-creater/
+**公開サイト（フル版相当）:** https://tatsumaru2016.github.io/g-creater/
+
+ローカルで同じビルド: `npm run build:pages` → `npm run preview`（要 base `/g-creater/` のため preview は `npx vite preview --mode pages` 推奨）
 
 ---
 Webデモと体験版を**すぐ試す**ための入口です。フル版・Tauri・配布URLは後回しで問題ありません。

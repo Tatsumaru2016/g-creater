@@ -2,11 +2,13 @@
 
 Edge3 風のブラウザ向けドット絵エディタです。描画ツール、パレット、レイヤー、フレームアニメーション、オニオンスキンを備えています。
 
-## サイト（Webデモ）
+## サイト（GitHub Pages）
 
 **https://tatsumaru2016.github.io/g-creater/**
 
-`master` への push で GitHub Actions が自動デプロイします（初回は Actions 完了後 1〜2 分で公開）。
+現在は **フル版相当**（保存・書き出し可、256px まで）で公開しています。`npm run build:pages` と同内容です。
+
+`master` への push で GitHub Actions が自動デプロイします。
 
 ## 起動
 

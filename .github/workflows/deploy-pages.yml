@@ -1,4 +1,4 @@
-name: Deploy Web Demo (GitHub Pages)
+name: Deploy Site (GitHub Pages)
 
 on:
   push:
@@ -27,11 +27,9 @@ jobs:
 
       - run: npm ci
 
-      - name: Build web demo for GitHub Pages
-        run: npm run build:web-demo
-        env:
-          GITHUB_PAGES: "true"
-          VITE_TRIAL_DOWNLOAD_URL: https://github.com/Tatsumaru2016/g-creater/releases
+      # Public site: full tier (.env.pages — save/export on, no license gate)
+      - name: Build full edition for GitHub Pages
+        run: npm run build:pages
 
       - name: SPA fallback for GitHub Pages
         run: cp dist/index.html dist/404.html

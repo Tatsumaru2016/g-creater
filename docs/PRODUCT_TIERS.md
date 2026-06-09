@@ -2,6 +2,8 @@
 
 **今月のテスト**: [TESTING.md](./TESTING.md) — `start-test-both.bat` または `npm run dev:web-demo` / `dev:trial`。
 
+**公開サイト**: https://tatsumaru2016.github.io/g-creater/ — 当面は **フル版相当**（`build:pages` / `.env.pages`）。後日 Webデモ制限版に切り替え可能。
+
 ## Builds
 
 | Script | Tier | Use |
