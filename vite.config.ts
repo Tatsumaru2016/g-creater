@@ -23,7 +23,8 @@ export default defineConfig(({ mode }) => {
   const isWebDemo = mode === "web-demo";
   const isPages = mode === "pages";
   const isGhPages = process.env.GITHUB_PAGES === "true" || isPages;
-  const enablePwa = isWebDemo || isGhPages;
+  // GitHub Pages: no service worker (stale SW + hashed assets = black screen)
+  const enablePwa = isWebDemo && !isPages;
   const base = isGhPages ? GH_PAGES_BASE : "/";
   const devPort = DEV_PORTS[mode] ?? 5173;
   const previewPort = PREVIEW_PORTS[mode] ?? 4173;
@@ -32,6 +33,21 @@ export default defineConfig(({ mode }) => {
     base,
     plugins: [
       react(),
+      ...(isPages
+        ? [
+            {
+              name: "gh-pages-sw-cleanup",
+              transformIndexHtml(html: string) {
+                const cleanup = `<script>
+(function(){if(!("serviceWorker"in navigator))return;
+navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister()})});
+if(window.caches){caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}})();
+</script>`;
+                return html.replace("<head>", `<head>${cleanup}`);
+              },
+            },
+          ]
+        : []),
       ...(enablePwa
         ? [
             VitePWA({
