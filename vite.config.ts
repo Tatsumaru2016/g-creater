@@ -15,12 +15,17 @@ const PREVIEW_PORTS: Record<string, number> = {
   full: 4175,
 };
 
+const GH_PAGES_BASE = "/g-creater/";
+
 export default defineConfig(({ mode }) => {
   const isWebDemo = mode === "web-demo";
+  const isGhPages = process.env.GITHUB_PAGES === "true";
+  const base = isGhPages ? GH_PAGES_BASE : "/";
   const devPort = DEV_PORTS[mode] ?? 5173;
   const previewPort = PREVIEW_PORTS[mode] ?? 4173;
 
   return {
+    base,
     plugins: [
       react(),
       ...(isWebDemo
@@ -36,15 +41,15 @@ export default defineConfig(({ mode }) => {
                 theme_color: "#0e1014",
                 background_color: "#0e1014",
                 display: "standalone",
-                start_url: "/",
+                start_url: base,
                 icons: [
                   {
-                    src: "/g-creater-icon.png",
+                    src: `${base}g-creater-icon.png`,
                     sizes: "192x192",
                     type: "image/png",
                   },
                   {
-                    src: "/g-creater-icon.png",
+                    src: `${base}g-creater-icon.png`,
                     sizes: "512x512",
                     type: "image/png",
                   },

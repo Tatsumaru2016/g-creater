@@ -1,5 +1,8 @@
 # テスト手順（今月・配布前）
 
+**公開 Webデモ:** https://tatsumaru2016.github.io/g-creater/
+
+---
 Webデモと体験版を**すぐ試す**ための入口です。フル版・Tauri・配布URLは後回しで問題ありません。
 
 ## いちばん早い（Windows）
