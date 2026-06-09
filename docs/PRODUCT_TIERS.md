@@ -32,7 +32,9 @@ Configured in `src/lib/productTier.ts` → `SUSPENDED_FEATURES`.
 
 Keys: `GCREAT-FULL-DEV`, `GCREAT-FULL-0000-XXXX`, or pattern `GCREAT-FULL-AAAA-BBBB`.
 
-Dev: `.env.full` sets `VITE_SKIP_LICENSE=true`.
+**販売開始前:** `.env.full` / `.env.pages` で `VITE_SKIP_LICENSE=true` → キー入力・ロック UI なし（検証コードはそのまま）。
+
+**販売開始時:** `VITE_SKIP_LICENSE=false`（または削除）にして Tauri フルビルドを再デプロイ。GitHub Pages を Webデモに戻すかは別途判断。
 
 ## Desktop (Tauri)
 

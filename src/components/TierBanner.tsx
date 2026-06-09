@@ -6,6 +6,7 @@ import {
   PRODUCT_TIER,
   TRIAL_DOWNLOAD_URL,
 } from "../lib/productTier";
+import { isLicenseGateSkipped } from "../lib/license";
 import { useLicenseStore } from "../store/licenseStore";
 
 export function TierBanner() {
@@ -34,7 +35,7 @@ export function TierBanner() {
     );
   }
 
-  if (isFullApp() && !activated) {
+  if (isFullApp() && !isLicenseGateSkipped() && !activated) {
     return (
       <div className="tier-banner tier-banner-full-lock">
         <p>{t("tier.fullNeedsLicense")}</p>

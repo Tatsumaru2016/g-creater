@@ -47,9 +47,12 @@ export function clearStoredLicense(): void {
   localStorage.removeItem(STORAGE_KEY);
 }
 
+/** true = 販売開始前。フル版でもキー入力・ロックを出さない（ロジックは温存）。 */
+export function isLicenseGateSkipped(): boolean {
+  return import.meta.env.VITE_SKIP_LICENSE === "true";
+}
+
 export function isFullAppLicensed(): boolean {
-  if (import.meta.env.DEV && import.meta.env.VITE_SKIP_LICENSE === "true") {
-    return true;
-  }
+  if (isLicenseGateSkipped()) return true;
   return readStoredLicense() != null;
 }

@@ -24,6 +24,7 @@ import { usePopoutPreviewSync } from "./hooks/usePopoutPreviewSync";
 import { useWindowLayoutSync } from "./hooks/useWindowLayoutSync";
 import { AiGenerateModal } from "./components/AiGenerateModal";
 import { featureEnabled } from "./lib/featureGate";
+import { isLicenseGateSkipped } from "./lib/license";
 import { isFullApp } from "./lib/productTier";
 import { useLicenseStore } from "./store/licenseStore";
 
@@ -33,7 +34,8 @@ export default function App() {
   const shortcutsHelpOpen = useUiThemeStore((s) => s.shortcutsHelpOpen);
   const setShortcutsHelpOpen = useUiThemeStore((s) => s.setShortcutsHelpOpen);
   const licenseActivated = useLicenseStore((s) => s.activated);
-  const fullNeedsLicense = isFullApp() && !licenseActivated;
+  const fullNeedsLicense =
+    isFullApp() && !isLicenseGateSkipped() && !licenseActivated;
 
   useKeyboardShortcuts();
   useApplyUiTheme();
